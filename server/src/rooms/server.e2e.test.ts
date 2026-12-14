@@ -93,13 +93,17 @@ describe("WS server E2E", () => {
     const roomId = s1.roomId;
     expect(s1.players.length).toBe(1);
 
-    // ws2 joins
+    // ws2 joins. The join is broadcast to ws1 as well, so wait for ws1 to
+    // receive it too; otherwise that broadcast can race with the start
+    // request below and be mistaken for the post-start state.
     const s2P = nextState(ws2);
+    const s1JoinP = nextState(ws1);
     ws2.send(
       JSON.stringify({ type: "join", roomId, name: "Bob", clientId: "P_BBB" }),
     );
-    const s2 = await s2P;
+    const [s2, s1Join] = await Promise.all([s2P, s1JoinP]);
     expect(s2.players.length).toBe(2);
+    expect(s1Join.players.length).toBe(2);
 
     // ws1 starts the hand
     const afterStartP = nextState(ws1);
