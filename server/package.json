@@ -19,10 +19,10 @@
   "devDependencies": {
     "@types/node": "^26.6.4",
     "@types/ws": "^8.5.10",
-    "@vitest/ui": "^4.1.10",
+    "@vitest/ui": "^5.0.3",
     "tsx": "^4.7.2",
     "typescript": "^5.4.5",
-    "vitest": "^4.1.10"
+    "vitest": "^5.0.3"
   },
   "engines": {
     "node": ">=20"
