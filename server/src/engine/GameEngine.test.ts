@@ -229,8 +229,9 @@ describe("GameEngine.showdown", () => {
     e.applyAction("p2", "check");
     const s = e.toPublicState("p1");
     expect(s.street).toBe("showdown");
-    expect(s.winners?.length).toBe(1);
-    expect(["p1", "p2"]).toContain(s.winners![0].id);
+    // The deck is random, so the hand can end in a split pot (both win).
+    expect(s.winners?.length).toBeGreaterThanOrEqual(1);
+    for (const w of s.winners!) expect(["p1", "p2"]).toContain(w.id);
   });
 });
 
